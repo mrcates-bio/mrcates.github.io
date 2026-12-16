@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>One Cell to Many</title>
+<meta name="claude:search" content="A one-page interactive biology model that follows an apple tree and a human side by side through six stages: parents, meiosis making sex cells, fertilization, mitosis shown as cells visibly splitting with differentiation, a divide-and-grow sequence from one cell to seed, seedling and tree or embryo, fetus, baby, child, teen and adult, and the full-grown organism with a cancer or crown gall toggle. Each stage has one quick button to try. Similar to a life cycle diagram or virtual lab.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#f6f4ef,#121412);--card:light-dark(#ffffff,#1b1e1b);--sunk:light-dark(#ece8df,#252925);--ink:light-dark(#1d2420,#e6ebe7);--muted:light-dark(#56615a,#a4b0a8);--line:light-dark(#d9d3c6,#323832);
+--plant:light-dark(#2d7a47,#66c287);--human:light-dark(#b4473d,#f08a7e);
+--mei:light-dark(#8a3f8f,#d99be0);--fert:light-dark(#b87a06,#f1c04f);--mit:light-dark(#2563a8,#7fb2ee);--dif:light-dark(#0f7d7a,#5cd0c8);
+--bad:light-dark(#b4372e,#f07a70);--a:light-dark(#2f6fd0,#7fb0f5);--b:light-dark(#d9772a,#f4a865);--mono:"JetBrains Mono",ui-monospace,Menlo,monospace}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Lexend",system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+h1,h2,h3{margin:0;line-height:1.12;text-wrap:balance}p{margin:0}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible{outline:3px solid var(--a);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.wrap{max-width:1120px;margin:0 auto;padding:28px max(16px,env(safe-area-inset-right,0px)) 56px max(16px,env(safe-area-inset-left,0px));display:grid;gap:14px}
+.top{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:flex-end;justify-content:space-between;margin-bottom:6px}
+.top h1{font-size:clamp(34px,5.4vw,50px);font-weight:700}
+.top .lede{font-size:17px;color:var(--muted);max-width:60ch;margin-top:10px}
+.say{border:1px solid var(--line);background:var(--card);border-radius:99px;padding:8px 16px;min-height:44px;font-size:14px}
+.heads{display:grid;grid-template-columns:minmax(0,1fr) 150px minmax(0,1fr);gap:12px;position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);padding-block:8px}
+.heads h2{font-size:20px;padding:10px 14px;border-radius:10px;color:var(--card)}
+.heads .p{background:var(--plant)}.heads .h{background:var(--human)}
+.heads .mid{display:grid;place-items:center;font-size:13px;color:var(--muted);text-align:center}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
+.stage{display:grid;grid-template-columns:minmax(0,1fr) 150px minmax(0,1fr);gap:12px;align-items:stretch}
+.side{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;display:grid;gap:10px;align-content:start}
+.side.pl{border-left:6px solid var(--plant)}.side.hu{border-left:6px solid var(--human)}
+.proc{display:grid;align-content:center;justify-items:center;gap:6px;text-align:center;border-radius:14px;padding:12px 8px;color:var(--card);font-weight:600}
+.proc .num{font-family:var(--mono);font-size:13px;opacity:.85}
+.proc .nm{font-size:17px;line-height:1.2}
+.proc .down{font-size:22px;line-height:1}
+.count{display:flex;align-items:baseline;gap:8px}
+.count b{font-family:var(--mono);font-size:30px;line-height:1}
+.count span{color:var(--muted);font-size:14px}
+.small{font-size:14px}.muted{color:var(--muted)}
+.btn{border:1px solid var(--ink);background:var(--ink);color:var(--bg);border-radius:10px;padding:10px 14px;min-height:44px;font-weight:500}
+.btn.alt{background:var(--card);color:var(--ink);border-color:var(--line)}
+.btn[aria-pressed=true]{background:var(--bad);border-color:var(--bad);color:var(--card)}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.note{font-size:15px;min-height:1.4em}
+@media(max-width:760px){
+ .heads{display:none}
+ .stage{grid-template-columns:1fr}
+ .proc{order:-1;grid-auto-flow:column;justify-content:start;gap:10px;padding:10px 14px}
+ .proc .down{display:none}
+ .side.pl::before{content:"Apple tree";font-weight:600;color:var(--plant)}
+ .side.hu::before{content:"Human";font-weight:600;color:var(--human)}
+}
+</style>
+<main class="wrap">
+<header class="top">
+  <div>
+    <h1>One Cell to Many</h1>
+    <p class="lede" data-say>An apple tree and a human make new life the same way. Follow both from the parents down to a full-grown organism, and watch where meiosis, fertilization, mitosis and differentiation happen.</p>
+  </div>
+  <button class="say" id="say" type="button">Read aloud</button>
+</header>
+
+<div class="heads" aria-hidden="true"><h2 class="p">Apple tree</h2><p class="mid">Process</p><h2 class="h">Human</h2></div>
+
+<!-- 1 parents -->
+<style>
+.pic{display:flex;gap:10px;align-items:center}
+.pic svg{flex:none;width:64px;height:64px}
+.bars{display:flex;gap:3px;align-items:flex-end;min-height:56px;padding:8px 10px;background:var(--sunk);border-radius:10px;width:max-content;max-width:100%;flex-wrap:wrap}
+.bar{width:11px;border-radius:6px;display:inline-block}
+.bar.a{background:var(--a)}.bar.b{background:var(--b)}
+.pair{display:flex;gap:2px;align-items:flex-end;margin-right:6px}
+</style>
+<section class="stage" aria-label="Stage 1: the parents">
+  <div class="side pl">
+    <div class="pic"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="24" r="20" fill="var(--plant)" opacity=".35"/><rect x="28" y="34" width="8" height="26" rx="3" fill="var(--plant)" opacity=".7"/><circle cx="24" cy="20" r="4" fill="var(--human)"/><circle cx="40" cy="26" r="4" fill="var(--human)"/></svg>
+    <div><p data-say><b>Two parent apple trees.</b> A bee will carry pollen from one tree to the other's flowers.</p></div></div>
+    <div class="count"><b>34</b><span>chromosomes in every body cell (17 pairs)</span></div>
+  </div>
+  <div class="proc" style="background:var(--muted)"><span class="num">1</span><span class="nm">The parents</span><span class="down" aria-hidden="true">↓</span></div>
+  <div class="side hu">
+    <div class="pic"><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="22" cy="16" r="8" fill="var(--human)" opacity=".5"/><rect x="14" y="26" width="16" height="32" rx="7" fill="var(--human)" opacity=".4"/><circle cx="44" cy="16" r="8" fill="var(--human)" opacity=".5"/><rect x="36" y="26" width="16" height="32" rx="7" fill="var(--human)" opacity=".4"/></svg>
+    <div><p data-say><b>Two parents,</b> a mother and a father.</p></div></div>
+    <div class="count"><b>46</b><span>chromosomes in every body cell (23 pairs)</span></div>
+  </div>
+</section>
+
+<!-- 2 meiosis -->
+<section class="stage" aria-label="Stage 2: meiosis">
+  <div class="side pl">
+    <p data-say>In the flower, the <b>anther</b> makes pollen and the <b>ovary</b> makes eggs. Each sex cell gets <b>one</b> chromosome from each pair.</p>
+    <div class="count"><b>17</b><span>chromosomes in each pollen sperm and egg</span></div>
+  </div>
+  <div class="proc" style="background:var(--mei)"><span class="num">2</span><span class="nm">Meiosis</span><span class="small">makes sex cells with half the chromosomes</span><span class="down" aria-hidden="true">↓</span></div>
+  <div class="side hu">
+    <p data-say>The <b>testes</b> make sperm and the <b>ovaries</b> make eggs. Each sex cell gets <b>one</b> chromosome from each pair.</p>
+    <div class="count"><b>23</b><span>chromosomes in each sperm and egg</span></div>
+  </div>
+</section>
+<div class="side" style="border-left:6px solid var(--mei)">
+  <p class="small muted">Try it with a model cell that has only 3 pairs. Blue and orange are the two chromosomes of each pair.</p>
+  <div class="row"><div class="bars" id="me-parent" aria-label="Parent cell with 3 pairs"></div><span aria-hidden="true" style="font-size:22px;color:var(--mei)">→</span><div class="bars" id="me-new" aria-live="polite"><span class="small muted">sex cell</span></div><button class="btn" id="me-make" type="button">Make a sex cell</button></div>
+  <p class="note" id="me-msg" aria-live="polite" data-say>Which chromosome of each pair goes in is random, so the sex cells come out different. With 17 pairs an apple tree can make 131,072 different combinations; with 23 pairs a person can make 8,388,608.</p>
+</div>
+
+<!-- 3 fertilization and early growth -->
+<style>
+.eq{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-family:var(--mono);font-weight:700;font-size:20px}
+.c{display:inline-grid;place-items:center;width:64px;height:64px;border-radius:50%;background:var(--sunk);border:3px solid var(--line);text-align:center;line-height:1.05}
+.c small{display:block;font-family:"Lexend",sans-serif;font-size:11px;font-weight:500;color:var(--muted)}
+.c.z{border-color:var(--fert)}
+.env{font-size:14px;border-left:3px solid var(--fert);padding-left:10px;color:var(--muted)}
+</style>
+<section class="stage" aria-label="Stage 3: fertilization and early growth">
+  <div class="side pl">
+    <div class="eq" aria-label="17 plus 17 equals the seed embryo"><span class="c">17<small>pollen</small></span>+<span class="c">17<small>egg</small></span>=<span class="c z fz">?<small>embryo</small></span></div>
+    <p data-say>A tube grows from the pollen to the egg in the ovary. The fertilized egg becomes the embryo inside a <b>seed</b>, packed with stored food.</p>
+    <p class="env" data-say>Planted in the ground, the seed sprouts once it gets water and warmth. It lives off its stored food until its leaves can photosynthesize.</p>
+  </div>
+  <div class="proc" style="background:var(--fert)"><span class="num">3</span><span class="nm">Fertilization</span><span class="small">joins 2 sex cells into 1 cell</span><span class="down" aria-hidden="true">↓</span></div>
+  <div class="side hu">
+    <div class="eq" aria-label="23 plus 23 equals the fertilized egg"><span class="c">23<small>sperm</small></span>+<span class="c">23<small>egg</small></span>=<span class="c z fz">?<small>embryo</small></span></div>
+    <p data-say>Sperm meets the egg in the <b>oviduct</b>. The embryo attaches to the wall of the <b>uterus</b>, and the <b>placenta</b> links it to the mother's blood: oxygen and nutrients in, wastes out.</p>
+    <p class="env" data-say>What the mother takes in reaches the embryo. The CDC says there is no known safe amount of alcohol during pregnancy, and smoking raises the risk of preterm birth and low birth weight.</p>
+  </div>
+</section>
+<div class="row"><button class="btn" id="fz-go" type="button">Join the sex cells</button><span class="note" id="fz-msg" aria-live="polite"></span></div>
+
+<!-- 4 mitosis and differentiation -->
+<style>
+.cluster{width:100%;height:auto;display:block;background:var(--sunk);border-radius:10px}
+.clcap{font-size:13px;color:var(--muted);margin-top:-4px}
+.pick{display:flex;flex-wrap:wrap;gap:6px}
+.pick button{border:1px solid var(--line);background:var(--sunk);border-radius:99px;padding:8px 12px;min-height:44px;font-size:14px}
+.pick button[aria-pressed=true]{background:var(--dif);border-color:var(--dif);color:var(--card)}
+.dna{display:grid;gap:3px}
+.gr{display:grid;grid-template-columns:40px minmax(0,1fr);gap:3px;font-size:13px;font-weight:600}
+.gr span{border-radius:6px;padding:5px 8px;background:var(--sunk);color:var(--muted);border:1px solid var(--line)}
+.gr .s{text-align:center;padding-inline:0}
+.gr.on .s{background:var(--fert);border-color:var(--fert);color:var(--card)}
+.gr.on .g{background:var(--dif);border-color:var(--dif);color:var(--card)}
+.key{font-size:13px;color:var(--muted)}
+.key i{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-1px;margin-right:4px}
+</style>
+<section class="stage" aria-label="Stage 4: mitosis and differentiation">
+  <div class="side pl">
+    <p data-say><b>Mitosis</b> copies all 34 chromosomes into every new cell. Stem cells at the shoot and root tips keep dividing for the tree's whole life.</p>
+    <svg class="cluster" data-cl="p" viewBox="0 0 260 180" role="img" aria-label="Apple cells dividing by mitosis"></svg><p class="clcap">every cell: 34 chromosomes</p>
+    <p data-say><b>Differentiation:</b> every cell has the same DNA, but each switches on different genes. Pick a cell.</p>
+    <div class="pick" data-k="p" role="group" aria-label="Pick a plant cell"></div>
+    <div class="dna" id="dna-p"></div>
+  </div>
+  <div class="proc" style="background:linear-gradient(var(--mit) 0 50%,var(--dif) 50% 100%)"><span class="num">4</span><span class="nm">Mitosis</span><span class="small">makes identical cells</span><span class="nm" style="margin-top:8px">Differentiation</span><span class="small">gives cells different jobs</span><span class="down" aria-hidden="true">↓</span></div>
+  <div class="side hu">
+    <p data-say><b>Mitosis</b> copies all 46 chromosomes into every new cell. One fertilized egg becomes an adult of about 37 trillion cells.</p>
+    <svg class="cluster" data-cl="h" viewBox="0 0 260 180" role="img" aria-label="Human cells dividing by mitosis"></svg><p class="clcap">every cell: 46 chromosomes</p>
+    <p data-say><b>Differentiation:</b> every cell has the same DNA, but each switches on different genes. Pick a cell.</p>
+    <div class="pick" data-k="h" role="group" aria-label="Pick a human cell"></div>
+    <div class="dna" id="dna-h"></div>
+  </div>
+</section>
+<div class="side" style="border-left:6px solid var(--mit)">
+  <div class="row"><button class="btn" id="mi-div" type="button">Divide every cell</button><button class="btn alt" id="mi-reset" type="button">Start over</button><span class="note" id="mi-msg" aria-live="polite">1 cell</span></div>
+  <p class="key"><i style="background:var(--fert)"></i>non-coding DNA switch, on &nbsp; <i style="background:var(--dif)"></i>coding DNA, a gene being used &nbsp; Only about 1 to 2 percent of human DNA codes for proteins; much of the rest helps control when genes are used (NHGRI).</p>
+</div>
+
+<!-- 5 growth -->
+<style>
+.grow svg{width:100%;height:auto;max-height:220px;display:block;background:var(--sunk);border-radius:10px}
+.cap{font-size:15px;min-height:3.2em}
+.cap b{display:block}
+.prog{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
+.prog i{height:8px;border-radius:4px;background:var(--sunk)}
+.prog i.on{background:var(--mit)}
+</style>
+<section class="stage grow" aria-label="Stage 5: growth">
+  <div class="side pl"><div id="gw-p"></div><p class="cap" id="gw-cp" aria-live="polite"></p></div>
+  <div class="proc" style="background:linear-gradient(var(--mit) 0 50%,var(--dif) 50% 100%)"><span class="num">5</span><span class="nm">Growth</span><span class="small">mitosis + differentiation, over and over</span><span class="down" aria-hidden="true">↓</span></div>
+  <div class="side hu"><div id="gw-h"></div><p class="cap" id="gw-ch" aria-live="polite"></p></div>
+</section>
+<div class="side" style="border-left:6px solid var(--mit)">
+  <div class="row"><button class="btn" id="gw-go" type="button">Divide and grow</button><button class="btn alt" id="gw-reset" type="button">Start over</button><span class="note" id="gw-step" aria-live="polite">Step 1 of 7</span></div>
+  <div class="prog" id="gw-prog" aria-hidden="true"></div>
+</div>
+
+<!-- 6 full grown -->
+<style>
+.grown svg{width:100%;max-width:220px;height:auto;display:block}
+.tumor{transition:opacity .3s}
+</style>
+<section class="stage grown" aria-label="Stage 6: full grown">
+  <div class="side pl">
+    <svg viewBox="0 0 220 170" aria-label="A full-grown apple tree"><circle cx="110" cy="62" r="54" fill="var(--plant)" opacity=".3"/><rect x="100" y="94" width="20" height="70" rx="5" fill="var(--plant)" opacity=".65"/><circle cx="86" cy="54" r="6" fill="var(--human)"/><circle cx="128" cy="44" r="6" fill="var(--human)"/><circle cx="120" cy="80" r="6" fill="var(--human)"/><g class="tumor" id="gall" opacity="0"><circle cx="100" cy="152" r="14" fill="var(--bad)"/><circle cx="90" cy="144" r="9" fill="var(--bad)"/><text x="134" y="160" font-size="12" font-family="Lexend,sans-serif" fill="var(--bad)">crown gall</text></g></svg>
+    <p data-say class="out" id="out-p">A full-grown tree. Mitosis keeps adding wood and repairing damage, and its flowers will start the cycle again.</p>
+  </div>
+  <div class="proc" style="background:var(--muted)"><span class="num">6</span><span class="nm">Full grown</span><span class="small">and the cycle repeats</span></div>
+  <div class="side hu">
+    <svg viewBox="0 0 220 170" aria-label="A full-grown human"><circle cx="110" cy="30" r="20" fill="var(--human)" opacity=".45"/><rect x="86" y="54" width="48" height="66" rx="18" fill="var(--human)" opacity=".35"/><rect x="90" y="116" width="16" height="48" rx="7" fill="var(--human)" opacity=".35"/><rect x="114" y="116" width="16" height="48" rx="7" fill="var(--human)" opacity=".35"/><g class="tumor" id="tumor" opacity="0"><circle cx="122" cy="80" r="11" fill="var(--bad)"/><circle cx="114" cy="88" r="7" fill="var(--bad)"/><text x="140" y="84" font-size="12" font-family="Lexend,sans-serif" fill="var(--bad)">tumor</text></g></svg>
+    <p data-say class="out" id="out-h">A full-grown adult. Mitosis now mostly repairs: new skin fills a cut, new blood cells replace old ones.</p>
+  </div>
+</section>
+<div class="side" style="border-left:6px solid var(--bad)">
+  <div class="row"><button class="btn alt" id="ca" type="button" aria-pressed="false">Break the stop switch</button><span class="small muted">What happens when mitosis won't stop?</span></div>
+  <p class="note" id="ca-msg" aria-live="polite"></p>
+</div>
+
+<footer class="small muted" style="border-top:1px solid var(--line);padding-top:14px;margin-top:10px">
+  <p><b>Sources:</b> apple 34 and human 46 chromosomes; about 37 trillion human cells (Bianconi and others, 2013), via <a href="https://www.nationalgeographic.com/science/article/how-many-cells-are-in-your-body" style="color:inherit">National Geographic</a>; 1 to 2 percent coding DNA, <a href="https://www.genome.gov/genetics-glossary/Non-Coding-DNA" style="color:inherit">NHGRI</a>; alcohol and smoking in pregnancy, <a href="https://www.cdc.gov/alcohol-pregnancy/about/" style="color:inherit">CDC</a>, <a href="https://www.cdc.gov/maternal-infant-health/pregnancy-substance-abuse/index.html" style="color:inherit">CDC</a>; crown gall, <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC4285021" style="color:inherit">PMC</a>. The sex-cell model uses 3 pairs and the gene panels show a few example genes.</p>
+</footer>
+</main>
+
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+/* read aloud */
+$('#say').onclick=()=>{try{if(speechSynthesis.speaking){speechSynthesis.cancel();return}
+  const u=new SpeechSynthesisUtterance($$('[data-say]').map(x=>x.textContent).join(' '));u.rate=.95;speechSynthesis.speak(u)}catch(e){$('#say').textContent='Read aloud is not available here'}};
+
+/* meiosis */
+const H=[52,38,26],bar=(c,i,w)=>`<span class="bar ${c}" style="height:${H[i]}px${w?';width:'+w+'px':''}"></span>`;
+$('#me-parent').innerHTML=H.map((h,i)=>`<span class="pair">${bar('a',i)}${bar('b',i)}</span>`).join('');
+const seen=new Set();
+$('#me-make').onclick=()=>{const g=H.map(()=>Math.random()<.5?'a':'b');seen.add(g.join(''));
+  $('#me-new').innerHTML=g.map((c,i)=>bar(c,i)).join('');
+  $('#me-msg').textContent=`One of each pair went in: 3 chromosomes instead of 6. Different sex cells made so far: ${seen.size} of 8 possible. With 17 pairs an apple tree can make 131,072 combinations; with 23 pairs a person can make 8,388,608.`};
+
+/* fertilization */
+$('#fz-go').onclick=()=>{const z=$$('.fz');z[0].innerHTML='34<small>embryo</small>';z[1].innerHTML='46<small>embryo</small>';
+  $('#fz-msg').textContent='17 + 17 = 34 and 23 + 23 = 46. Half from each parent, so the offspring is a new mix, not a copy of either parent.'};
+
+/* mitosis: cells visibly split */
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches, SC={p:'var(--plant)',h:'var(--human)'};
+function layout(n){const R=80,rr=Math.min(30,.86*R/Math.sqrt(n)),c=(R-rr)/Math.sqrt(n);
+  const pts=Array.from({length:n},(_,k)=>{const a=k*2.39996,d=c*Math.sqrt(k+.5);return [d*Math.cos(a)*1.25,d*Math.sin(a),rr]});
+  const mx=pts.reduce((t,q)=>t+q[0],0)/n,my=pts.reduce((t,q)=>t+q[1],0)/n;return pts.map(q=>[130+q[0]-mx,90+q[1]-my,q[2]])}
+const cellSVG=(k,pts)=>pts.map(([x,y,q])=>`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${q.toFixed(1)}" fill="${SC[k]}" fill-opacity=".22" stroke="${SC[k]}" stroke-width="1.5"/><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${(q*.34).toFixed(1)}" fill="${SC[k]}" fill-opacity=".75"/>`).join('');
+const drawCells=pts=>$$('.cluster').forEach(sv=>sv.innerHTML=cellSVG(sv.dataset.cl,pts));
+let r=0,busy=false;
+function miMsg(){const n=2**r;$('#mi-msg').textContent=r===0?'1 cell: the fertilized egg.':r<6?`${r} round${r>1?'s':''} of mitosis: ${n} cells. Each cell split into 2 identical cells with the same chromosomes.`:'6 rounds of mitosis: 64 identical cells, a ball of cells like an early embryo. In Stage 5 the cells keep dividing and start to differentiate.';
+  $('#mi-div').disabled=r>=6}
+$('#mi-div').onclick=()=>{if(busy||r>=6)return;busy=true;const old=layout(2**r);r++;const nw=layout(2**r),t0=performance.now(),D=reduce?0:750;
+  const step=t=>{const u=D?Math.min(1,(t-t0)/D):1,e=u<.5?2*u*u:1-((-2*u+2)**2)/2;
+    drawCells(nw.map((p,j)=>{const o=old[j>>1],sx=(j%2?1:-1)*o[2]*.25*(1-e);return [o[0]+sx+(p[0]-o[0])*e,o[1]+(p[1]-o[1])*e,o[2]*.8+(p[2]-o[2]*.8)*e]}));
+    if(u<1)requestAnimationFrame(step);else{busy=false;miMsg()}};
+  requestAnimationFrame(step)};
+$('#mi-reset').onclick=()=>{r=0;busy=false;drawCells(layout(1));miMsg()};
+drawCells(layout(1));miMsg();
+
+/* differentiation */
+const G={p:['Chlorophyll gene','Root-hair gene','Wood (lignin) gene','Keep-dividing gene'],h:['Muscle protein gene','Nerve signal gene','Keratin (skin) gene','Keep-dividing gene']};
+const C={p:[['Leaf cell',0],['Root-hair cell',1],['Wood cell',2],['Stem cell',3]],h:[['Muscle cell',0],['Nerve cell',1],['Skin cell',2],['Stem cell',3]]};
+function dna(k,on){$('#dna-'+k).innerHTML=G[k].map((g,i)=>`<div class="gr${i===on?' on':''}"><span class="s">${i===on?'ON':'off'}</span><span class="g">${g}</span></div>`).join('')}
+$$('.pick').forEach(p=>{const k=p.dataset.k;
+  p.innerHTML=C[k].map((c,i)=>`<button type="button" aria-pressed="${i===0}" data-i="${i}">${c[0]}</button>`).join('');dna(k,0);
+  p.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;p.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));dna(k,C[k][+b.dataset.i][1])})});
+
+/* growth */
+const GP=[['Fertilized egg','1 cell with 34 chromosomes, inside the flower.'],['Seed','The embryo is a small group of cells, resting with its stored food.'],['Sprout','With water and warmth, mitosis starts again. Cells differentiate into the first root and shoot.'],['Seedling','Leaves open and start photosynthesis. The root and shoot tips keep dividing.'],['Sapling','Mitosis at the tips makes it taller, and new wood cells make it thicker.'],['Young tree','Millions of cells, every one with the same 34 chromosomes.'],['Full-grown tree','Flowers and apples. Its flowers can start the cycle again.']];
+const GH=[['Fertilized egg','1 cell with 46 chromosomes.'],['Embryo','Mitosis makes a ball of identical cells, which then start to differentiate.'],['Fetus','Differentiated cells form organs. The placenta brings oxygen and nutrients from the mother’s blood.'],['Newborn','Born about 9 months after fertilization.'],['Child','Mitosis grows bones, muscles and organs.'],['Teen','A growth spurt. The reproductive organs mature and can make sex cells by meiosis.'],['Adult','About 37 trillion cells. Mitosis now mostly repairs and replaces cells.']];
+const S='<svg viewBox="0 0 200 170" role="img" aria-label="',E='</svg>';
+const soil='<rect x="-400" y="120" width="1000" height="80" fill="var(--b)" opacity=".18"/><line x1="-400" y1="120" x2="600" y2="120" stroke="var(--b)" stroke-width="2" opacity=".5"/>';
+const cell1='<circle cx="100" cy="85" r="16" fill="var(--card)" stroke="var(--fert)" stroke-width="4"/>';
+function tree(i){
+  const tr=(h,w,r)=>`<rect x="${100-w/2}" y="${120-h}" width="${w}" height="${h}" rx="3" fill="var(--plant)" opacity=".7"/><circle cx="100" cy="${120-h}" r="${r}" fill="var(--plant)" opacity=".35"/>`;
+  const leaf=(x,y,d)=>`<ellipse cx="${x}" cy="${y}" rx="9" ry="4" transform="rotate(${d} ${x} ${y})" fill="var(--plant)"/>`;
+  return [cell1,
+  soil+'<ellipse cx="100" cy="134" rx="11" ry="7" fill="var(--b)"/>',
+  soil+'<ellipse cx="100" cy="134" rx="11" ry="7" fill="var(--b)"/><path d="M100 134 V156" stroke="var(--plant)" stroke-width="2"/><path d="M100 128 V108" stroke="var(--plant)" stroke-width="3"/>'+leaf(93,106,-25)+leaf(107,106,25),
+  soil+'<path d="M100 120 V160" stroke="var(--plant)" stroke-width="2"/><path d="M100 120 V80" stroke="var(--plant)" stroke-width="4"/>'+leaf(91,92,-25)+leaf(109,92,25)+leaf(91,80,-25)+leaf(109,80,25),
+  soil+tr(55,6,22),
+  soil+tr(62,10,36),
+  soil+tr(70,16,48)+'<circle cx="82" cy="40" r="6" fill="var(--human)"/><circle cx="118" cy="34" r="6" fill="var(--human)"/><circle cx="112" cy="66" r="6" fill="var(--human)"/><circle cx="86" cy="70" r="6" fill="var(--human)"/>'][i];
+}
+function person(s){const f=158,h=150*s,hr=12*s;return `<circle cx="100" cy="${f-h+hr}" r="${hr}" fill="var(--human)" opacity=".5"/><rect x="${100-14*s}" y="${f-h+2*hr+3*s}" width="${28*s}" height="${h*.42}" rx="${10*s}" fill="var(--human)" opacity=".4"/><rect x="${100-12*s}" y="${f-h+2*hr+3*s+h*.4}" width="${10*s}" height="${h*.4}" rx="${4*s}" fill="var(--human)" opacity=".4"/><rect x="${100+2*s}" y="${f-h+2*hr+3*s+h*.4}" width="${10*s}" height="${h*.4}" rx="${4*s}" fill="var(--human)" opacity=".4"/>`}
+function human(i){
+  const floor='<line x1="-400" y1="158" x2="600" y2="158" stroke="var(--line)" stroke-width="2"/>';
+  const ball=[[100,85],[88,79],[112,79],[88,92],[112,92],[100,72],[100,98]].map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="9" fill="var(--card)" stroke="var(--fert)" stroke-width="2"/>`).join('');
+  const fetus='<ellipse cx="100" cy="85" rx="48" ry="40" fill="none" stroke="var(--human)" stroke-width="2" opacity=".5"/><circle cx="90" cy="70" r="14" fill="var(--human)" opacity=".5"/><path d="M98 80 Q122 84 118 104 Q106 118 88 104" fill="var(--human)" opacity=".4"/>';
+  return [cell1,ball,fetus,floor+person(.35),floor+person(.5),floor+person(.75),floor+person(.95)][i];
+}
+let gi=0;
+function grow(){
+  $('#gw-p').innerHTML=S+GP[gi][0]+'">'+tree(gi)+E;$('#gw-h').innerHTML=S+GH[gi][0]+'">'+human(gi)+E;
+  $('#gw-cp').innerHTML=`<b>${GP[gi][0]}</b>${GP[gi][1]}`;$('#gw-ch').innerHTML=`<b>${GH[gi][0]}</b>${GH[gi][1]}`;
+  $('#gw-step').textContent=gi===6?'Step 7 of 7: full grown. Every cell came from that one fertilized egg by mitosis.':`Step ${gi+1} of 7`;
+  $('#gw-prog').innerHTML=GP.map((_,k)=>`<i class="${k<=gi?'on':''}"></i>`).join('');
+  $('#gw-go').disabled=gi===6;
+}
+$('#gw-go').onclick=()=>{if(gi<6)gi++;grow()};$('#gw-reset').onclick=()=>{gi=0;grow()};grow();
+
+/* cancer */
+const outP=$('#out-p').textContent,outH=$('#out-h').textContent;
+$('#ca').onclick=e=>{const on=e.currentTarget.getAttribute('aria-pressed')!=='true';e.currentTarget.setAttribute('aria-pressed',on);
+  e.currentTarget.textContent=on?'Fix the stop switch':'Break the stop switch';
+  $('#gall').setAttribute('opacity',on?1:0);$('#tumor').setAttribute('opacity',on?1:0);
+  $('#out-p').textContent=on?'Crown gall: a soil bacterium puts a piece of its own DNA into the tree’s cells. They divide by mitosis over and over and never differentiate, so they pile up into a lump.':outP;
+  $('#out-h').textContent=on?'Cancer: a mutation (from a copying mistake, or from the environment like UV light) breaks a cell’s stop switch. It keeps dividing by mitosis and forms a tumor.':outH;
+  $('#ca-msg').textContent=on?'Both are mitosis that won’t stop. A mutation in a body cell is not passed to children; only mutations in sex cells made by meiosis can be inherited.':''};
+}
+</script>
+</body>
+</html>
