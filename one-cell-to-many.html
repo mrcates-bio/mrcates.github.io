@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>One Cell to Many</title>
-<meta name="claude:search" content="A one-page interactive biology model that follows an apple tree and a human side by side through six stages: parents, meiosis making sex cells, fertilization, mitosis shown as cells visibly splitting with differentiation, a divide-and-grow sequence from one cell to seed, seedling and tree or embryo, fetus, baby, child, teen and adult, and the full-grown organism with a cancer or crown gall toggle. Each stage has one quick button to try. Similar to a life cycle diagram or virtual lab.">
+<meta name="claude:search" content="A one-page interactive biology model that follows an apple tree and a human side by side through six stages: parents, meiosis making sex cells, fertilization, mitosis shown as cells visibly splitting, differentiation shown as a stem cell turning into a leaf, root-hair, wood, muscle, nerve or skin cell, a divide-and-grow sequence from one cell to seed, seedling and tree or embryo, fetus, baby, child, teen and adult, and the full-grown organism with a cancer or crown gall toggle. Each stage has one quick button to try. Similar to a life cycle diagram or virtual lab.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap">
 <style>
@@ -149,27 +149,46 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .gr.on .s{background:var(--fert);border-color:var(--fert);color:var(--card)}
 .gr.on .g{background:var(--dif);border-color:var(--dif);color:var(--card)}
 .key{font-size:13px;color:var(--muted)}
+.diff{width:100%;height:auto;display:block;background:var(--sunk);border-radius:10px}
+.diff text{font-family:"Lexend",sans-serif;fill:var(--ink)}
+.diff .q{fill:var(--muted)}
+.diff .grow{transform-box:fill-box;transform-origin:left center;animation:grow .7s ease-out both}
+.diff .flash{animation:flash .7s ease-out both}
+@keyframes grow{from{opacity:0;transform:scale(.35)}to{opacity:1;transform:none}}
+@keyframes flash{from{opacity:.2}to{opacity:1}}
 .key i{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-1px;margin-right:4px}
 </style>
-<section class="stage" aria-label="Stage 4: mitosis and differentiation">
+<section class="stage" aria-label="Stage 4a: mitosis">
   <div class="side pl">
     <p data-say><b>Mitosis</b> copies all 34 chromosomes into every new cell. Stem cells at the shoot and root tips keep dividing for the tree's whole life.</p>
     <svg class="cluster" data-cl="p" viewBox="0 0 260 180" role="img" aria-label="Apple cells dividing by mitosis"></svg><p class="clcap">every cell: 34 chromosomes</p>
-    <p data-say><b>Differentiation:</b> every cell has the same DNA, but each switches on different genes. Pick a cell.</p>
-    <div class="pick" data-k="p" role="group" aria-label="Pick a plant cell"></div>
-    <div class="dna" id="dna-p"></div>
   </div>
-  <div class="proc" style="background:linear-gradient(var(--mit) 0 50%,var(--dif) 50% 100%)"><span class="num">4</span><span class="nm">Mitosis</span><span class="small">makes identical cells</span><span class="nm" style="margin-top:8px">Differentiation</span><span class="small">gives cells different jobs</span><span class="down" aria-hidden="true">↓</span></div>
+  <div class="proc" style="background:var(--mit)"><span class="num">4a</span><span class="nm">Mitosis</span><span class="small">makes identical cells</span><span class="down" aria-hidden="true">↓</span></div>
   <div class="side hu">
     <p data-say><b>Mitosis</b> copies all 46 chromosomes into every new cell. One fertilized egg becomes an adult of about 37 trillion cells.</p>
     <svg class="cluster" data-cl="h" viewBox="0 0 260 180" role="img" aria-label="Human cells dividing by mitosis"></svg><p class="clcap">every cell: 46 chromosomes</p>
-    <p data-say><b>Differentiation:</b> every cell has the same DNA, but each switches on different genes. Pick a cell.</p>
-    <div class="pick" data-k="h" role="group" aria-label="Pick a human cell"></div>
-    <div class="dna" id="dna-h"></div>
   </div>
 </section>
 <div class="side" style="border-left:6px solid var(--mit)">
   <div class="row"><button class="btn" id="mi-div" type="button">Divide every cell</button><button class="btn alt" id="mi-reset" type="button">Start over</button><span class="note" id="mi-msg" aria-live="polite">1 cell</span></div>
+</div>
+
+<section class="stage" aria-label="Stage 4b: differentiation">
+  <div class="side pl">
+    <p data-say><b>Differentiation:</b> a stem cell becomes a specialized cell by switching on different genes. The DNA stays the same. Pick a cell.</p>
+    <div class="pick" data-k="p" role="group" aria-label="Pick a plant cell"></div>
+    <svg class="diff" id="df-p" viewBox="0 0 300 132" role="img" aria-label="A stem cell becoming the chosen plant cell"></svg>
+    <div class="dna" id="dna-p"></div>
+  </div>
+  <div class="proc" style="background:var(--dif)"><span class="num">4b</span><span class="nm">Differentiation</span><span class="small">gives cells different jobs</span><span class="down" aria-hidden="true">↓</span></div>
+  <div class="side hu">
+    <p data-say><b>Differentiation:</b> a stem cell becomes a specialized cell by switching on different genes. The DNA stays the same. Pick a cell.</p>
+    <div class="pick" data-k="h" role="group" aria-label="Pick a human cell"></div>
+    <svg class="diff" id="df-h" viewBox="0 0 300 132" role="img" aria-label="A stem cell becoming the chosen human cell"></svg>
+    <div class="dna" id="dna-h"></div>
+  </div>
+</section>
+<div class="side" style="border-left:6px solid var(--dif)">
   <p class="key"><i style="background:var(--fert)"></i>non-coding DNA switch, on &nbsp; <i style="background:var(--dif)"></i>coding DNA, a gene being used &nbsp; Only about 1 to 2 percent of human DNA codes for proteins; much of the rest helps control when genes are used (NHGRI).</p>
 </div>
 
@@ -245,7 +264,7 @@ function layout(n){const R=80,rr=Math.min(30,.86*R/Math.sqrt(n)),c=(R-rr)/Math.s
 const cellSVG=(k,pts)=>pts.map(([x,y,q])=>`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${q.toFixed(1)}" fill="${SC[k]}" fill-opacity=".22" stroke="${SC[k]}" stroke-width="1.5"/><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${(q*.34).toFixed(1)}" fill="${SC[k]}" fill-opacity=".75"/>`).join('');
 const drawCells=pts=>$$('.cluster').forEach(sv=>sv.innerHTML=cellSVG(sv.dataset.cl,pts));
 let r=0,busy=false;
-function miMsg(){const n=2**r;$('#mi-msg').textContent=r===0?'1 cell: the fertilized egg.':r<6?`${r} round${r>1?'s':''} of mitosis: ${n} cells. Each cell split into 2 identical cells with the same chromosomes.`:'6 rounds of mitosis: 64 identical cells, a ball of cells like an early embryo. In Stage 5 the cells keep dividing and start to differentiate.';
+function miMsg(){const n=2**r;$('#mi-msg').textContent=r===0?'1 cell: the fertilized egg.':r<6?`${r} round${r>1?'s':''} of mitosis: ${n} cells. Each cell split into 2 identical cells with the same chromosomes.`:'6 rounds of mitosis: 64 identical cells, a ball of cells like an early embryo. Next, in Stage 4b, see how a stem cell differentiates.';
   $('#mi-div').disabled=r>=6}
 $('#mi-div').onclick=()=>{if(busy||r>=6)return;busy=true;const old=layout(2**r);r++;const nw=layout(2**r),t0=performance.now(),D=reduce?0:750;
   const step=t=>{const u=D?Math.min(1,(t-t0)/D):1,e=u<.5?2*u*u:1-((-2*u+2)**2)/2;
@@ -259,9 +278,35 @@ drawCells(layout(1));miMsg();
 const G={p:['Chlorophyll gene','Root-hair gene','Wood (lignin) gene','Keep-dividing gene'],h:['Muscle protein gene','Nerve signal gene','Keratin (skin) gene','Keep-dividing gene']};
 const C={p:[['Leaf cell',0],['Root-hair cell',1],['Wood cell',2],['Stem cell',3]],h:[['Muscle cell',0],['Nerve cell',1],['Skin cell',2],['Stem cell',3]]};
 function dna(k,on){$('#dna-'+k).innerHTML=G[k].map((g,i)=>`<div class="gr${i===on?' on':''}"><span class="s">${i===on?'ON':'off'}</span><span class="g">${g}</span></div>`).join('')}
+const SH={p:['Chlorophyll','Root-hair','Lignin (wood)','Keep-dividing'],h:['Muscle protein','Nerve signal','Keratin (skin)','Keep-dividing']};
+const CAP={p:['Leaf cell: packed with chloroplasts','Root-hair cell: a long hair soaks up water','Wood cell: a hollow tube, thick walls','Stays a stem cell: makes 2 more'],h:['Muscle cell: long, with stripes','Nerve cell: a long fiber carries signals','Skin cells: flat and tough, in layers','Stays a stem cell: makes 2 more']};
+function shape(k,i){
+  const c=k==='p'?'var(--plant)':'var(--human)',f=`fill="${c}" fill-opacity=".2" stroke="${c}" stroke-width="2"`,nu=(x,y,r)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${c}" fill-opacity=".75"/>`;
+  const two=`<circle cx="210" cy="60" r="22" ${f}/>${nu(210,60,10)}<circle cx="264" cy="60" r="22" ${f}/>${nu(264,60,10)}`;
+  if(k==='p')return [
+    `<rect x="184" y="30" width="96" height="62" rx="6" ${f}/>${nu(200,46,7)}`+[[222,44],[246,42],[266,50],[214,72],[238,66],[262,76],[230,84]].map(q=>`<ellipse cx="${q[0]}" cy="${q[1]}" rx="8" ry="4.5" fill="var(--plant)" fill-opacity=".85"/>`).join(''),
+    `<path d="M180 52 H238 V62 H288 a6 6 0 0 1 0 12 H238 V94 H180 Z" ${f}/>${nu(206,74,8)}`,
+    `<rect x="180" y="44" width="110" height="34" rx="4" fill="none" stroke="${c}" stroke-width="6"/><path d="M196 44 V78 M232 44 V78 M268 44 V78" stroke="${c}" stroke-width="2" stroke-dasharray="3 4"/>`,
+    two][i];
+  return [
+    `<path d="M180 61 Q235 28 288 61 Q235 94 180 61 Z" ${f}/>`+[200,212,224,248,260,272].map(x=>`<line x1="${x}" y1="${48+Math.abs(x-236)/5}" x2="${x}" y2="${74-Math.abs(x-236)/5}" stroke="${c}" stroke-width="1.5"/>`).join('')+`<ellipse cx="236" cy="61" rx="9" ry="4.5" fill="${c}" fill-opacity=".75"/>`,
+    `<path d="M196 50 L184 38 M194 72 L182 84 M206 44 L204 30" stroke="${c}" stroke-width="3" stroke-linecap="round"/><circle cx="206" cy="61" r="17" ${f}/>${nu(206,61,7)}<path d="M223 61 H282 M282 61 L292 50 M282 61 L294 61 M282 61 L292 72" stroke="${c}" stroke-width="4" stroke-linecap="round" fill="none"/>`,
+    [38,56,74].map((y,j)=>`<rect x="${184+(j%2)*8}" y="${y}" width="96" height="16" rx="5" ${f}/><ellipse cx="${232+(j%2)*8}" cy="${y+8}" rx="9" ry="3.5" fill="${c}" fill-opacity=".75"/>`).join(''),
+    two][i];
+}
+function diff(k,i){
+  const c=k==='p'?'var(--plant)':'var(--human)';
+  $('#df-'+k).innerHTML=`<defs><marker id="dfa-${k}" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--dif)"/></marker></defs>
+  <circle cx="44" cy="61" r="28" fill="${c}" fill-opacity=".2" stroke="${c}" stroke-width="2"/><circle cx="44" cy="61" r="13" fill="${c}" fill-opacity=".75"/>
+  <text x="44" y="112" text-anchor="middle" font-size="12" font-weight="600">Stem cell</text><text class="q" x="44" y="126" text-anchor="middle" font-size="10.5">same DNA</text>
+  <g class="flash"><path d="M80 61 H160" stroke="var(--dif)" stroke-width="4" marker-end="url(#dfa-${k})"/>
+  <text x="120" y="44" text-anchor="middle" font-size="10.5" class="q">switches ON</text><text x="120" y="86" text-anchor="middle" font-size="11.5" font-weight="600" style="fill:var(--dif)">${SH[k][i]}</text><text x="120" y="100" text-anchor="middle" font-size="10.5" class="q">gene</text></g>
+  <g class="grow">${shape(k,i)}</g>
+  <text x="236" y="112" text-anchor="middle" font-size="12" font-weight="600">${CAP[k][i].split(':')[0]}</text><text class="q" x="236" y="126" text-anchor="middle" font-size="10.5">${CAP[k][i].split(': ')[1]}</text>`;
+}
 $$('.pick').forEach(p=>{const k=p.dataset.k;
-  p.innerHTML=C[k].map((c,i)=>`<button type="button" aria-pressed="${i===0}" data-i="${i}">${c[0]}</button>`).join('');dna(k,0);
-  p.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;p.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));dna(k,C[k][+b.dataset.i][1])})});
+  p.innerHTML=C[k].map((c,i)=>`<button type="button" aria-pressed="${i===0}" data-i="${i}">${c[0]}</button>`).join('');dna(k,0);diff(k,0);
+  p.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;p.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));dna(k,C[k][+b.dataset.i][1]);diff(k,+b.dataset.i)})});
 
 /* growth */
 const GP=[['Fertilized egg','1 cell with 34 chromosomes, inside the flower.'],['Seed','The embryo is a small group of cells, resting with its stored food.'],['Sprout','With water and warmth, mitosis starts again. Cells differentiate into the first root and shoot.'],['Seedling','Leaves open and start photosynthesis. The root and shoot tips keep dividing.'],['Sapling','Mitosis at the tips makes it taller, and new wood cells make it thicker.'],['Young tree','Millions of cells, every one with the same 34 chromosomes.'],['Full-grown tree','Flowers and apples. Its flowers can start the cycle again.']];
