@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Concept Check: Winter Break Review</title>
-<meta name="claude:search" content="A study and self-check tool for the NYS Life Science: Biology Regents with 76 concept flashcards in seven topics, auto-scored four-choice self-checks, and drag-and-drop models such as a carbon cycle, an energy pyramid and feedback loops. Students flip cards, mark what they know, quiz themselves, build models and copy a progress report. Like a Quizlet set with interactive diagrams, in deep green with sunny yellow accents.">
+<meta name="claude:search" content="A study and self-check tool for the NYS Life Science: Biology Regents with 100 concept flashcards in nine topics, auto-scored four-choice self-checks, and drag-and-drop models such as a carbon cycle, an energy pyramid, feedback loops and a human life cycle. Students flip cards, mark what they know, quiz themselves, build models and copy a progress report. Like a Quizlet set with interactive diagrams, in deep green with sunny yellow accents.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
 <style>
@@ -44,7 +44,7 @@ nav a[aria-current]{color:var(--ink);border-color:var(--sun)}
 </style>
 <header><div class="wrap">
 <div><h1>Concept Check</h1><p>Winter Break review for the NYS Life Science: Biology Regents</p></div>
-<div class="stats"><div class="stat"><b id="st-c">0/76</b><span>cards I know</span></div><div class="stat"><b id="st-m">0/9</b><span>models built</span></div><div class="stat"><b id="st-t">0/7</b><span>topics mastered</span></div></div>
+<div class="stats"><div class="stat"><b id="st-c">0/100</b><span>cards I know</span></div><div class="stat"><b id="st-m">0/12</b><span>models built</span></div><div class="stat"><b id="st-t">0/9</b><span>topics mastered</span></div></div>
 <div class="who"><label for="nm">First name</label><input id="nm" autocomplete="off" placeholder="for your report"><button id="big" aria-pressed="false">A+ Bigger text</button></div>
 </div></header>
 <nav aria-label="Study modes"><div class="wrap"><a href="#cards">Flashcards</a><a href="#quiz">Self-check</a><a href="#models">Models</a><a href="#progress">My progress</a></div></nav>
@@ -273,7 +273,31 @@ const C=[
 ["What role does a mushroom play in an ecosystem?","Decomposer."],
 ["What is the 10% rule of energy transfer?","About 10% of energy passes from one trophic level to the next."],
 ["Why are there usually fewer snakes than grasshoppers in this food chain?","Snakes receive 30 kcal, while grasshoppers receive 3,000 kcal."],
-["What happens to most energy between trophic levels?","Organisms use it for life processes, and much is released as heat."]];
+["What happens to most energy between trophic levels?","Organisms use it for life processes, and much is released as heat."],
+["How many cells does mitosis produce?","Two new cells."],
+["How many chromosomes are in each new cell when a 48-chromosome potato cell divides by mitosis?","48 chromosomes."],
+["How do cells made by mitosis compare genetically with the parent cell?","They are genetically identical to the parent cell."],
+["How many cells does meiosis produce?","Four sex cells."],
+["How many chromosomes would each gamete have if its parent cell had 46 chromosomes?","23 chromosomes."],
+["How do cells made by meiosis compare genetically with the parent cell?","They are genetically different from the parent cell."],
+["How does planting a cut-off piece of a plant grow into a new plant?","Through mitosis; the new plant is genetically identical to the parent."],
+["How are puppies produced, and how do they compare with their parents?","Meiosis and fertilization produce puppies genetically different from their parents."],
+["What process helps a broken bone heal?","Mitosis produces new cells genetically identical to the original cells."],
+["What process helps a lizard regrow its tail?","Mitosis produces new cells genetically identical to the original cells."],
+["Why can muscle and skin cells with the same DNA look and function differently?","They switch on different genes."],
+["What is cell differentiation?","The process by which cells become specialized in structure and function."],
+["How can repeated sunburns contribute to uncontrolled cell division?","UV rays can mutate genes that normally stop cell division."],
+["Why can uncontrolled cell division disrupt homeostasis?","Constantly dividing cells can form a tumor and disrupt normal tissue function."],
+["Can a UV mutation in a person's skin cell be passed to their children?","No. Skin cells are body cells and do not become gametes."],
+["Can a mutation in an ovary cell that becomes an egg be inherited?","Yes. It can be passed on through the egg."],
+["How many chromosomes are in gametes made from a human parent cell with 46 chromosomes?","23 chromosomes."],
+["How does fertilization restore the human chromosome number?","An egg with 23 chromosomes joins a sperm with 23, producing 46."],
+["What would happen if human sex cells were made by mitosis instead of meiosis?","Each would have 46 chromosomes; fertilization would produce an embryo with 92."],
+["What role does meiosis play in reproduction?","It produces sex cells with half the parent cell's chromosome number."],
+["What role does fertilization play in development?","It joins sex cells to form an embryo."],
+["What role does mitosis play in development?","It produces new cells for growth."],
+["What role does differentiation play in development?","It produces specialized cell types."],
+["How do chromosomes relate to inherited traits?","They carry DNA containing instructions for traits passed from parents to offspring."]];
 
 const T=[
 {id:"dna",n:"DNA & proteins",s:"HS-LS1-1",c:[0,1,2,3,18,19,20,21,22,23,24]},
@@ -282,7 +306,9 @@ const T=[
 {id:"ps",n:"Photosynthesis & building molecules",s:"HS-LS1-5, LS1-6",c:r(30,45)},
 {id:"cr",n:"Cellular respiration",s:"HS-LS1-7",c:r(46,55)},
 {id:"carbon",n:"Carbon cycle & Earth's spheres",s:"HS-LS2-5",c:r(57,65)},
-{id:"food",n:"Food webs & energy flow",s:"HS-LS2-4",c:[56,...r(66,75)]}];
+{id:"food",n:"Food webs & energy flow",s:"HS-LS2-4",c:[56,...r(66,75)]},
+{id:"div",n:"Mitosis & meiosis",s:"HS-LS1-4, LS3-2",c:[...r(76,85),92,93,94]},
+{id:"dev",n:"Development, mutations & inheritance",s:"HS-LS1-4, LS3-1, LS3-2",c:[...r(86,91),...r(95,99)]}];
 const topicOf={};T.forEach(t=>t.c.forEach(i=>topicOf[i]=t));
 
 const sl=(id,c)=>`<div class="slot${c?' bin':''}" data-s="${id}" data-cap="${c||1}" tabindex="0" role="button" aria-label="Drop zone"></div>`;
@@ -426,7 +452,59 @@ done:"Systems work together. When the small intestine absorbs glucose, the diges
 html:`<h4>Smallest → largest</h4><div class="flow">${[1,2,3,4,5].map(n=>`<div class="fs"><span>${n===1?'Smallest':n===5?'Largest':'&nbsp;'}</span>${sl('l'+n)}</div>`).join('<i>→</i>')}</div>
 <h4>Match each system to its main job</h4><div class="rows">${[["Brings in oxygen and releases carbon dioxide","y1"],["Transports blood, nutrients, gases and wastes","y2"],["Breaks down food and absorbs nutrients","y3"],["Enables movement and keeps posture","y4"],["Sends signals to control and coordinate the body","y5"]].map(([a,b])=>`<div class="rw"><span>${a}</span>${sl(b)}</div>`).join('')}</div>`,
 chips:[["Cells",["l1"],"Cells are the smallest level."],["Tissues",["l2"],"Tissues are groups of similar cells."],["Organs",["l3"],"Organs are made of different tissues working together."],["Organ systems",["l4"],"Organ systems are groups of organs."],["Organism",["l5"],"The whole organism is the largest level."],
-["Respiratory",["y1"],"The respiratory system brings in oxygen and releases carbon dioxide."],["Circulatory",["y2"],"The circulatory system transports blood, nutrients, gases and wastes."],["Digestive",["y3"],"The digestive system breaks down food and absorbs nutrients."],["Muscular",["y4"],"The muscular system enables movement and posture."],["Nervous",["y5"],"The nervous system sends signals to control and coordinate the body."]]}
+["Respiratory",["y1"],"The respiratory system brings in oxygen and releases carbon dioxide."],["Circulatory",["y2"],"The circulatory system transports blood, nutrients, gases and wastes."],["Digestive",["y3"],"The digestive system breaks down food and absorbs nutrients."],["Muscular",["y4"],"The muscular system enables movement and posture."],["Nervous",["y5"],"The nervous system sends signals to control and coordinate the body."]]},
+{id:"lifecycle",tp:"dev",title:"Human life cycle",
+ask:"Drag each process onto the arrow where it happens, going clockwise from the adult. Then give each stage its chromosome number.",
+hint:"Which process cuts the chromosome number in half? Which joins an egg and a sperm? Which makes identical copies of cells for growth? Which turns identical cells into skin, muscle and nerve cells?",
+done:"Meiosis halves the chromosome number (46 → 23). Fertilization restores it (23 + 23 = 46). Mitosis copies cells exactly so the body can grow. Differentiation makes specialized cells: every cell has the same DNA, but each type switches on different genes.",
+vb:[800,600],
+svg:mk('a3')+`<rect class="bio" x="295" y="22" width="210" height="100" rx="18"/><text class="h" x="400" y="54">Adult</text><text class="s" x="350" y="100">chromosomes:</text>
+<rect class="mit" x="585" y="195" width="210" height="100" rx="18"/><text class="h" x="690" y="227">Egg &amp; sperm</text><text class="s" x="640" y="273">chromosomes:</text>
+<rect class="chl" x="485" y="465" width="210" height="100" rx="18"/><text class="h" x="590" y="497">Zygote</text><text class="s" x="540" y="543">chromosomes:</text>
+<rect class="atm" x="105" y="465" width="210" height="100" rx="18"/><text class="h" x="210" y="503">Early embryo</text><text class="s" x="210" y="530">a ball of identical cells</text>
+<rect class="hyd" x="5" y="195" width="210" height="100" rx="18"/><text class="h" x="110" y="233">Baby</text><text class="s" x="110" y="260">skin, muscle, nerve cells</text>`
++ar('a3','M505,80 Q640,100 680,190')+ar('a3','M680,300 Q680,400 640,460')+ar('a3','M482,515 L322,515')+ar('a3','M150,462 Q100,400 105,302')+ar('a3','M120,192 Q150,80 290,70'),
+pins:[["mei",616,128,150],["fer",672,390,150],["mi1",402,515,130],["dif",114,391,150],["mi2",178,112,150],["nA",452,94,80],["nG",742,267,80],["nZ",642,537,80]],
+chips:[["Meiosis",["mei"],"Meiosis makes sex cells (egg and sperm) with half the chromosome number."],
+["Fertilization",["fer"],"Fertilization joins an egg and a sperm to form a zygote."],
+["Mitosis",["mi1","mi2"],"Mitosis makes identical copies of cells. It turns one zygote into a ball of cells, and it lets a baby grow into an adult."],
+["Mitosis",["mi1","mi2"],"Mitosis makes identical copies of cells. It turns one zygote into a ball of cells, and it lets a baby grow into an adult."],
+["Differentiation",["dif"],"Differentiation turns identical embryo cells into specialized cells like skin, muscle and nerve cells."],
+["46",["nA","nZ"],"Body cells and the zygote have 46 chromosomes."],
+["46",["nA","nZ"],"Body cells and the zygote have 46 chromosomes."],
+["23",["nG"],"Meiosis halves 46, so each egg and sperm has 23."],
+["92",[],"92 is what an embryo would get if sex cells were made by mitosis (46 + 46). Meiosis prevents that."]]},
+
+{id:"divsort",tp:"div",title:"Mitosis vs. meiosis",
+ask:"Sort each card into the process it describes.",
+hint:"Mitosis: 2 identical cells with the same chromosome number, for growth and repair. Meiosis: 4 different sex cells with half the chromosome number.",
+done:"Mitosis grows and repairs the body with identical cells. Meiosis makes sex cells with half the chromosomes, and with fertilization it makes offspring that are genetically different from their parents.",
+html:bins(["Mitosis","x1"],["Meiosis","x2"]),
+chips:[["Makes 2 new cells",["x1"],"Mitosis makes 2 cells."],
+["Makes 4 sex cells",["x2"],"Meiosis makes 4 sex cells."],
+["New cells are genetically identical to the parent cell",["x1"],"Mitosis makes exact copies."],
+["New cells are genetically different from the parent cell",["x2"],"Meiosis shuffles chromosomes, so sex cells are different."],
+["Potato cell with 48 → two cells with 48",["x1"],"Mitosis keeps the chromosome number the same."],
+["Human cell with 46 → sex cells with 23",["x2"],"Meiosis halves the chromosome number."],
+["Heals a broken bone",["x1"],"Repair needs identical new cells, so it uses mitosis."],
+["Regrows a lizard's tail",["x1"],"Regrowth needs identical new cells, so it uses mitosis."],
+["A cutting grows into a new, identical plant",["x1"],"The new plant is genetically identical, so it grew by mitosis."],
+["Makes eggs and sperm",["x2"],"Sex cells (gametes) are made by meiosis."]]},
+
+{id:"mutations",tp:"dev",title:"Mutations & cancer",
+ask:"Put the steps in order to show how sunburns can lead to a tumor. Then sort the mutations by whether a child can inherit them.",
+hint:"Only mutations in cells that become eggs or sperm can be passed to children. Body cells (skin, lung, muscle) never become gametes.",
+done:"UV damage to genes that stop cell division can lead to a tumor that disrupts the body's homeostasis. But a skin cell never becomes an egg or sperm, so that mutation is not passed on to children.",
+html:`<h4>From sunburn to tumor</h4><div class="flow">${[1,2,3,4].map(n=>`<div class="fs"><span>Step ${n}</span>${sl('u'+n)}</div>`).join('<i>→</i>')}</div><h4>Can a child inherit it?</h4>`+bins(["Yes: it can be passed to children","k1"],["No: it stays in that person","k2"]),
+chips:[["Repeated sunburns expose skin cells to UV rays",["u1"],"It starts with UV exposure."],
+["UV rays mutate genes that normally stop cell division",["u2"],"UV damages the genes that act as brakes on cell division."],
+["Cells keep dividing without stopping",["u3"],"Without working brakes, cell division is uncontrolled."],
+["A tumor forms and disrupts normal tissue function",["u4"],"The tumor disrupts the tissue and the body's homeostasis."],
+["UV mutation in a skin cell",["k2"],"Skin cells are body cells. They never become gametes."],
+["Mutation in a lung cell from smoking",["k2"],"Lung cells are body cells. They never become gametes."],
+["Mutation in a muscle cell",["k2"],"Muscle cells are body cells. They never become gametes."],
+["Mutation in an ovary cell that becomes an egg",["k1"],"The mutation is in the egg, so it can be passed on."],
+["Mutation in a cell that makes sperm",["k1"],"The mutation can end up in a sperm cell and be passed on."]]}
 ];
 
 let S;try{S=JSON.parse(localStorage.getItem('ccc1'))}catch(e){}
@@ -446,7 +524,7 @@ big.addEventListener('click',()=>{S.big=S.big?0:1;save();setBig()});
 
 /* flashcards */
 const fc={t:'dna',only:false,ids:[],i:0,back:false,custom:null};
-function fcTabs(){$('#fc-tps').innerHTML=[...T.map(t=>[t.id,t.n]),['all','All 76 cards'],...(fc.custom?[['missed','Missed on my self-check']]:[])].map(([id,n])=>`<button data-t="${id}" aria-pressed="${fc.t===id}">${n}</button>`).join('')}
+function fcTabs(){$('#fc-tps').innerHTML=[...T.map(t=>[t.id,t.n]),['all',`All ${C.length} cards`],...(fc.custom?[['missed','Missed on my self-check']]:[])].map(([id,n])=>`<button data-t="${id}" aria-pressed="${fc.t===id}">${n}</button>`).join('')}
 function fcDeck(){let ids=fc.t==='all'?C.map((_,i)=>i):fc.t==='missed'?fc.custom:T.find(t=>t.id===fc.t).c;if(fc.only)ids=ids.filter(i=>S.known[i]!==1);fc.ids=ids.slice();fc.i=0;fc.back=false;fcDraw()}
 function fcDraw(){const card=$('#card'),n=fc.ids.length;
 if(!n){card.className='';card.innerHTML='<small>Nice work</small>Every card here is marked "Got it." Now prove it on the self-check!';$('#fc-n').textContent='0 cards left';return}
@@ -469,10 +547,12 @@ document.addEventListener('keydown',e=>{if($('#v-cards').hidden||e.target.matche
 
 /* self-check */
 let qz=null;const qzEl=$('#qz');
+const rep3=["Meiosis produces new cells genetically different from the original cells.","Fertilization joins two cells to make new tissue.","Differentiation turns nearby skin cells into the missing cells."];
+const D={84:rep3,85:rep3};
 const tile=(id,n,sub)=>`<button class="tile${id==='mix'?' mix':''}" data-q="${id}"><b>${n}</b><span>${sub}</span><em>${S.quiz[id]!=null?'Best: '+S.quiz[id]+'%':'Not tried yet'}</em></button>`;
 function qzHome(){qz=null;qzEl.innerHTML=`<h2>Self-check</h2><p class="std">Pick a topic. Every question comes from your cards and has 4 choices, like the Regents. Aim for 80% or higher. Any question you miss goes back into your "still learning" pile.</p><div class="tiles">${T.map(t=>tile(t.id,t.n,t.s+' · '+Math.min(t.c.length,12)+' questions')).join('')}${tile('mix','Mixed review','15 questions from every topic')}</div>`}
 function qzStart(id){const pool=id==='mix'?shuf(C.map((_,i)=>i)).slice(0,15):shuf(T.find(t=>t.id===id).c).slice(0,12);
-qz={id,k:0,right:0,miss:[],qs:pool.map(i=>{const ans=C[i][1],wr=shuf([...new Set(topicOf[i].c.map(j=>C[j][1]))].filter(a=>a!==ans)).slice(0,3);return{i,o:shuf([ans,...wr]),p:null}})};qzDraw()}
+qz={id,k:0,right:0,miss:[],qs:pool.map(i=>{const ans=C[i][1],wr=D[i]?shuf(D[i]):shuf([...new Set(topicOf[i].c.map(j=>C[j][1]))].filter(a=>a!==ans)).slice(0,3);return{i,o:shuf([ans,...wr]),p:null}})};qzDraw()}
 function qzDraw(){const n=qz.qs.length,q=qz.qs[qz.k];
 qzEl.innerHTML=`<div class="bar"><span>Question ${qz.k+1} of ${n} · ${topicOf[q.i].n}</span><button class="say" id="q-say">Read aloud</button></div><div class="prog"><i style="width:${qz.k/n*100}%"></i></div><p class="q">${C[q.i][0]}</p>${q.o.map((o,j)=>`<div class="opt"><button class="pick" data-p="${j}">(${j+1}) ${o}</button><button class="x" data-x="${j}" aria-label="Cross out choice ${j+1}" title="Cross out a choice you know is wrong">✕</button></div>`).join('')}<div id="q-fb"></div>`}
 function qzAnswer(j){const q=qz.qs[qz.k];if(q.p!=null)return;q.p=j;const ans=C[q.i][1],c=q.o.indexOf(ans),ok=j===c;
